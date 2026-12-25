@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
 <link rel="icon" href="data:,">
 <title>سنتر تك — موبايلات ولابتوبات وصيانة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +13,7 @@
 <style>
 :root{
   --navy:#081226; --navy2:#101f3d; --ink:#16213a; --muted:#5b6b8c;
-  --bg:#f2f5fb; --card:#fff; --line:#e3e9f4;
+  --bg:#ffffff; --card:#fff; --line:#e3e9f4;
   --cyan:#00b4d8; --cyan-d:#0086a8; --amber:#ffb703; --red:#e63946;
   --green:#1faa55; --wa:#25d366;
   --radius:18px; --shadow:0 12px 32px rgba(8,18,38,.12);
@@ -506,6 +507,220 @@ footer b{color:#fff}
 @media(max-width:600px){.quiz-opts{grid-template-columns:1fr}.quiz-panel{padding:22px 18px}}
 .anchor[id]{scroll-margin-top:82px}
 
+/* ---- day / night toggle ---- */
+.theme-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.38);
+  background:rgba(255,255,255,.09);color:var(--amber);display:grid;place-items:center;padding:0;
+  transition:background .15s,transform .15s}
+.theme-btn:hover{background:rgba(255,255,255,.2)}
+.theme-btn:active{transform:scale(.93)}
+.theme-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.theme-btn svg{width:22px;height:22px}
+.theme-btn .ic-sun{display:none}
+html[data-theme="dark"] .theme-btn .ic-sun{display:block}
+html[data-theme="dark"] .theme-btn .ic-moon{display:none}
+@media(max-width:640px){
+  .header-in{gap:9px}
+  .logo{font-size:1.16rem}
+  .cart-btn{padding:10px 13px}
+  .cart-lbl{display:none}
+}
+
+/* ---- night mode ---- */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#000000; --card:#101216; --ink:#f2f4f8; --muted:#a7b0c2; --line:#262c38;
+  --cyan-d:#35bde6; --green:#3ddc84; --red:#ff7285;
+  --shadow:0 12px 32px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] header{background:rgba(0,0,0,.97);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .ticker{background:#076b8a}
+html[data-theme="dark"] .cat,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .deal,
+html[data-theme="dark"] .trade,
+html[data-theme="dark"] .review,
+html[data-theme="dark"] .rev-sum,
+html[data-theme="dark"] .visit .v,
+html[data-theme="dark"] .story,
+html[data-theme="dark"] .price-panel,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .drawer,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .side-menu,
+html[data-theme="dark"] .plan,
+html[data-theme="dark"] .rec{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .deal-body{background:linear-gradient(150deg,#14161c,#2a2110)}
+html[data-theme="dark"] .hero-badge{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .card .ph{background:#121419}
+html[data-theme="dark"] .fav{background:var(--card);color:#7f92b5}
+html[data-theme="dark"] .fav.on{color:var(--red);border-color:#7a2b36}
+html[data-theme="dark"] .off,
+html[data-theme="dark"] .deal-off{background:#d92b3a}
+html[data-theme="dark"] .price,
+html[data-theme="dark"] .deal-price .p,
+html[data-theme="dark"] .rev-sum .big,
+html[data-theme="dark"] .plan .pr,
+html[data-theme="dark"] .tot-row.grand,
+html[data-theme="dark"] .ci .p,
+html[data-theme="dark"] .rec .price{color:#f2f6ff}
+html[data-theme="dark"] .old,
+html[data-theme="dark"] .deal-price .o,
+html[data-theme="dark"] .rec .old{color:#8fa3c4}
+html[data-theme="dark"] .review p,
+html[data-theme="dark"] .story p,
+html[data-theme="dark"] .reason p,
+html[data-theme="dark"] .plan li{color:#c6d3ea}
+html[data-theme="dark"] .review .bought,
+html[data-theme="dark"] .reason{background:#121419}
+html[data-theme="dark"] .rev-sum .bar{background:#262c38}
+html[data-theme="dark"] .save{background:#12351f!important;color:#5eeaa0!important}
+html[data-theme="dark"] .stockbar{background:#4a2430}
+html[data-theme="dark"] .countdown .cell{border:1px solid var(--line)}
+html[data-theme="dark"] .search input,
+html[data-theme="dark"] select.sort,
+html[data-theme="dark"] .field input[type=text],
+html[data-theme="dark"] .field input[type=tel],
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea{background:#121419;color:var(--ink)}
+html[data-theme="dark"] .search input::placeholder,
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder{color:#7f92b5}
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .months button,
+html[data-theme="dark"] .slot,
+html[data-theme="dark"] .color-chip{background:#121419;color:var(--muted)}
+html[data-theme="dark"] .chip.active,
+html[data-theme="dark"] .slot.active{background:var(--amber);border-color:var(--amber);color:#231a00}
+html[data-theme="dark"] .color-chip.active{background:#0d3444;border-color:var(--cyan);color:#bfefff}
+html[data-theme="dark"] .add{background:#0e7ea6}
+html[data-theme="dark"] .add:hover{background:var(--cyan)}
+html[data-theme="dark"] .btn-navy{background:#232833;border:1px solid var(--line)}
+html[data-theme="dark"] .svc .item{background:#101216;border:1px solid var(--line)}
+html[data-theme="dark"] .calc-out{background:#121419;border:1px solid var(--line)}
+html[data-theme="dark"] .finder,
+html[data-theme="dark"] .owner,
+html[data-theme="dark"] .quiz-panel,
+html[data-theme="dark"] .fact-banner{border:1px solid var(--line)}
+html[data-theme="dark"] .price-note{background:#2a2110;border-color:#6b5518}
+html[data-theme="dark"] .price-note p{color:#f5d98a}
+html[data-theme="dark"] .s-tag.rare{background:#0d3444;color:#7fdcf5}
+html[data-theme="dark"] .s-tag.story-t{background:#2d1b4d;color:#cdb2ff}
+html[data-theme="dark"] .s-tag.tips{background:#12351f;color:#5eeaa0}
+html[data-theme="dark"] .menu-link:hover{background:#1a1e27}
+html[data-theme="dark"] .menu-link.hot{background:#2a2110}
+html[data-theme="dark"] .bottombar{background:#121419}
+html[data-theme="dark"] .x{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .menu-head .x{background:rgba(255,255,255,.1);color:#fff}
+html[data-theme="dark"] .qty button{background:#121419;color:var(--ink)}
+html[data-theme="dark"] .msg-box{background:#0f2b1a;border-color:#2c6b42;color:var(--ink)}
+html[data-theme="dark"] .toast{background:var(--amber);color:#231a00}
+html[data-theme="dark"] footer{background:#000000}
+
+
+/* ---- full-page day / night: the WHOLE background flips white <-> black,
+        not just the top bar. Every large surface follows the theme. ---- */
+html{background:var(--bg)}
+body,header,.hero,.finder,.owner,.quiz-panel,.fact-banner,.trade-out,
+.svc .item,footer,.menu-head,.bottombar{
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+
+/* ===== light: white everywhere ===== */
+html[data-theme="light"]{color-scheme:light;--bg:#ffffff;--card:#ffffff;
+  --ink:#101828;--muted:#52607a;--line:#dfe6f2}
+html[data-theme="light"] header{background:rgba(255,255,255,.97);color:var(--ink);
+  border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(16,24,40,.08)}
+html[data-theme="light"] .logo small{color:var(--cyan-d)}
+html[data-theme="light"] nav.main a{color:#344054}
+html[data-theme="light"] nav.main a:hover{background:#eef4fc;color:var(--ink)}
+html[data-theme="light"] .burger{background:#ffffff;color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] .burger:hover{background:#eef4fc}
+html[data-theme="light"] .theme-btn{background:#f5f7fb;color:#b97e00;border-color:var(--line)}
+html[data-theme="light"] .theme-btn:hover{background:#fff3d6}
+html[data-theme="light"] .hero{color:var(--ink);border-bottom:1px solid var(--line);
+  background:radial-gradient(700px 380px at 85% -10%,rgba(0,180,216,.10),transparent 60%),
+    radial-gradient(560px 320px at 5% 110%,rgba(255,183,3,.10),transparent 60%),
+    linear-gradient(160deg,#ffffff,#ffffff 65%)}
+html[data-theme="light"] .hero .kicker{background:#e8f7fc;color:var(--cyan-d);border-color:#bfe6f2}
+html[data-theme="light"] .hero h1 .hl,
+html[data-theme="light"] .finder h2 .hl,
+html[data-theme="light"] .owner h2 .hl,
+html[data-theme="light"] .quiz-panel h3 .hl{color:#c47f00}
+html[data-theme="light"] .hero p.lead{color:var(--muted)}
+html[data-theme="light"] .btn-ghost{background:#ffffff;color:var(--ink);border-color:#cbd5e1}
+html[data-theme="light"] .hero-points span{background:#f5f8fc;border-color:var(--line);color:#344054}
+html[data-theme="light"] .hero-deal{background:rgba(255,255,255,.96);color:var(--ink);border-color:#f0d48a}
+html[data-theme="light"] .hero-deal small{color:#b97e00}
+html[data-theme="light"] .hero-deal .dp{color:var(--cyan-d)}
+html[data-theme="light"] .hero-deal .do{color:var(--muted)}
+html[data-theme="light"] .stat{background:#ffffff;border-color:var(--line)}
+html[data-theme="light"] .stat .num{color:var(--ink)}
+html[data-theme="light"] .stat .num em{color:#c47f00}
+html[data-theme="light"] .stat small{color:var(--muted)}
+html[data-theme="light"] .finder,
+html[data-theme="light"] .owner,
+html[data-theme="light"] .quiz-panel,
+html[data-theme="light"] .fact-banner{background:#ffffff;color:var(--ink);
+  border:1px solid var(--line)}
+html[data-theme="light"] .owner::after{background:rgba(0,180,216,.08)}
+html[data-theme="light"] .finder .sub,
+html[data-theme="light"] .owner .lead,
+html[data-theme="light"] .quiz-panel .sub{color:var(--muted)}
+html[data-theme="light"] .q h4{color:var(--ink)}
+html[data-theme="light"] .opt:not(.active){background:#ffffff;color:#344054;border-color:var(--line)}
+html[data-theme="light"] .rec{background:#f5f8fc;border:1px solid var(--line);color:var(--ink)}
+html[data-theme="light"] .alt{background:#f5f8fc;border-color:var(--line);color:var(--ink)}
+html[data-theme="light"] .alt b{color:#b97e00}
+html[data-theme="light"] .trade-out{background:#f5f8fc;color:var(--ink)}
+html[data-theme="light"] .trade-out small{color:var(--cyan-d)}
+html[data-theme="light"] .trade-out .val{color:#b97e00}
+html[data-theme="light"] .trade-out p{color:var(--muted)}
+html[data-theme="light"] .calc-out{background:#f5f8fc;color:var(--ink);border:1px solid var(--line)}
+html[data-theme="light"] .calc-out .per{color:#b97e00}
+html[data-theme="light"] .calc-out p{color:var(--muted)}
+html[data-theme="light"] .countdown .cell{background:#eef2f8;color:var(--ink);border:1px solid var(--line)}
+html[data-theme="light"] .countdown .lbl{color:var(--muted)}
+html[data-theme="light"] .svc .item{background:#ffffff;color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(16,24,40,.05)}
+html[data-theme="light"] .svc p{color:var(--muted)}
+html[data-theme="light"] .fact-banner .fact-lbl{color:#b97e00}
+html[data-theme="light"] .quiz-meta{color:var(--cyan-d)}
+html[data-theme="light"] .quiz-opt:not(.correct):not(.wrong){background:#f5f8fc;
+  border-color:var(--line);color:var(--ink)}
+html[data-theme="light"] .quiz-feed{color:#344054}
+html[data-theme="light"] .owner-grid .b{background:#f5f8fc;border-color:var(--line)}
+html[data-theme="light"] .owner-grid p{color:var(--muted)}
+html[data-theme="light"] .plan{border:1px solid var(--line)}
+html[data-theme="light"] .owner .pay-note{color:var(--muted)}
+html[data-theme="light"] .menu-head{background:#ffffff;color:var(--ink);
+  border-bottom:1px solid var(--line)}
+html[data-theme="light"] .menu-head small{color:var(--muted)}
+html[data-theme="light"] .menu-head .x{background:#f5f7fb;color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] footer{background:#ffffff;color:var(--muted);
+  border-top:1px solid var(--line)}
+html[data-theme="light"] footer b{color:var(--ink)}
+html[data-theme="light"] footer a{color:var(--cyan-d)!important}
+
+/* ===== dark: black everywhere ===== */
+html[data-theme="dark"] .hero{color:#ffffff;
+  background:radial-gradient(700px 380px at 85% -10%,rgba(0,180,216,.20),transparent 60%),
+    radial-gradient(560px 320px at 5% 110%,rgba(255,183,3,.10),transparent 60%),
+    linear-gradient(160deg,#050505,#000000 65%)}
+html[data-theme="dark"] .finder,
+html[data-theme="dark"] .owner,
+html[data-theme="dark"] .quiz-panel,
+html[data-theme="dark"] .fact-banner{background:#050505;color:#ffffff}
+html[data-theme="dark"] .trade-out{background:linear-gradient(160deg,#111318,#000000)}
+html[data-theme="dark"] .menu-head{background:linear-gradient(150deg,#111318,#000000)}
+html[data-theme="dark"] .burger{background:#16181d}
+html[data-theme="dark"] .burger:hover{background:#232833}
+html[data-theme="dark"] .hero-deal{background:rgba(10,10,12,.92)}
+html[data-theme="dark"] .countdown .cell{background:#16181d}
+html[data-theme="dark"] .countdown .lbl{color:#a7b0c2}
+html[data-theme="dark"] .tag{background:#232833}
+html[data-theme="dark"] footer{border-top:1px solid var(--line)}
+html[data-theme="dark"] footer a{color:#7fdcf5!important}
+
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
   .ticker-track{animation:none}
@@ -529,7 +744,11 @@ footer b{color:#fff}
       <a href="#stories">معلومات وقصص</a>
       <a href="#reviews">آراء الزباين</a>
     </nav>
-    <button class="cart-btn" id="openCart" aria-label="فتح سلة الشراء">🛒 السلة<span class="cart-count" id="cartCount">0</span></button>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="التبديل للوضع الليلي" aria-pressed="false" title="الوضع الليلي / النهاري">
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></g></svg>
+    </button>
+    <button class="cart-btn" id="openCart" aria-label="فتح سلة الشراء">🛒<span class="cart-lbl">السلة</span><span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
@@ -1721,6 +1940,35 @@ function renderQuiz(){
   });
 }
 renderQuiz();
+
+/* day / night toggle — starts from the device setting, button switches it */
+(function(){
+  var btn = document.getElementById("themeToggle");
+  var root = document.documentElement, manual = false;
+  function sync(){
+    var dark = root.getAttribute("data-theme")==="dark";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    btn.setAttribute("aria-label", dark ? "التبديل للوضع النهاري" : "التبديل للوضع الليلي");
+  }
+  btn.addEventListener("click", function(){
+    manual = true;
+    var dark = root.getAttribute("data-theme")==="dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    sync();
+    toast(dark ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي");
+  });
+  if(window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function(e){
+      if(manual) return;
+      root.setAttribute("data-theme", e.matches ? "dark" : "light");
+      sync();
+    };
+    if(mq.addEventListener) mq.addEventListener("change", onChange);
+    else if(mq.addListener) mq.addListener(onChange);
+  }
+  sync();
+})();
 
 render(); renderFinder(); renderTrade(); calc(); updateCount();
 </script>
