@@ -721,6 +721,53 @@ html[data-theme="dark"] .tag{background:#232833}
 html[data-theme="dark"] footer{border-top:1px solid var(--line)}
 html[data-theme="dark"] footer a{color:#7fdcf5!important}
 
+
+/* ---- added: compare / bundle / request / b2b / loyalty / merchant ---- */
+.cmp-selects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 14px rgba(8,18,38,.05)}
+.cmp-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cmp-card .in{padding:16px}
+.cmp-card h3{font-size:1rem;font-weight:900;line-height:1.6}
+.cmp-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:700;font-size:.92rem}
+.cmp-row span:first-child{color:var(--muted)}
+.cmp-row .best{color:var(--green);font-weight:900}
+.win{display:inline-block;background:#e7f7ec;color:#147a3d;font-weight:900;font-size:.76rem;padding:3px 10px;border-radius:99px;margin:4px 0 0 4px}
+html[data-theme="dark"] .win{background:#12351f;color:#5eeaa0}
+@media(max-width:860px){.cmp-grid,.cmp-selects{grid-template-columns:1fr}}
+.addons{display:flex;gap:8px;flex-wrap:wrap}
+.addon{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+  padding:11px 15px;font-weight:800;min-height:48px;font-size:.93rem}
+.addon small{display:block;color:var(--muted);font-weight:700}
+.addon.active{border-color:var(--cyan);background:#e8f7fc;color:var(--navy)}
+html[data-theme="dark"] .addon.active{background:#0d3444;color:#bfefff}
+.bundle-total{background:var(--navy);color:#fff;border-radius:16px;padding:20px;text-align:center;margin-top:16px}
+html[data-theme="light"] .bundle-total{background:#f5f8fc;color:var(--ink);border:1px solid var(--line)}
+html[data-theme="dark"] .bundle-total{background:#121419;border:1px solid var(--line)}
+.bundle-total .big{font-size:1.9rem;font-weight:900;color:var(--amber);line-height:1.25}
+html[data-theme="light"] .bundle-total .big{color:#b97e00}
+.bundle-total p{font-weight:600;line-height:1.85;font-size:.92rem;opacity:.92}
+.price-list{display:grid;gap:8px;margin-top:16px}
+.price-list .row{display:flex;justify-content:space-between;gap:12px;background:#f2f5fb;
+  border-radius:12px;padding:11px 14px;font-weight:700;font-size:.93rem}
+html[data-theme="dark"] .price-list .row{background:#121419}
+.price-list .row b{white-space:nowrap;color:var(--cyan-d)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;position:relative;z-index:1}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px;text-align:center}
+html[data-theme="light"] .kpi{background:#f5f8fc;border-color:var(--line)}
+.kpi .n{font-size:1.6rem;font-weight:900;color:var(--amber);line-height:1.2}
+html[data-theme="light"] .kpi .n{color:#b97e00}
+.kpi small{font-weight:700;opacity:.85}
+.kpi .bar{height:8px;background:rgba(127,147,180,.28);border-radius:99px;margin-top:10px;overflow:hidden}
+.kpi .bar i{display:block;height:100%;background:var(--cyan);border-radius:99px}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.addon-svc{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.addon-svc button{border:1.5px solid rgba(255,255,255,.3);background:transparent;color:inherit;
+  border-radius:99px;padding:10px 16px;font-weight:800;min-height:46px}
+html[data-theme="light"] .addon-svc button{border-color:var(--line);background:#fff}
+.check-list{margin:10px 0;padding:0;list-style:none;display:grid;gap:7px;font-weight:700;color:var(--muted);font-size:.92rem}
+.check-list li::before{content:"✓ ";color:var(--green);font-weight:900}
+
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
   .ticker-track{animation:none}
@@ -738,6 +785,7 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
     <nav class="main">
       <a href="#deal">عرض اليوم</a>
       <a href="#products">المنتجات</a>
+      <a href="#compare">قارن الأجهزة</a>
       <a href="#tradein">استبدال جهازك</a>
       <a href="#installment">التقسيط</a>
       <a href="#repair">الصيانة</a>
@@ -782,6 +830,7 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
       <div class="stat"><div class="num"><span data-count="30">0</span> <em>دقيقة</em></div><small>متوسط وقت الصيانة</small></div>
       <div class="stat"><div class="num"><span data-count="12">0</span> <em>شهر</em></div><small>ضمان على الأجهزة</small></div>
     </div>
+    <p class="note" style="margin:-26px 0 34px">أرقام توضيحية في النموذج — تتبدّل بأرقام المحل الحقيقية قبل النشر</p>
   </div>
 </div>
 
@@ -840,6 +889,7 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
         <button class="chip" data-cat="phones">📱 موبايلات</button>
         <button class="chip" data-cat="laptops">💻 لابتوبات</button>
         <button class="chip" data-cat="accessories">🎧 إكسسوارات</button>
+        <button class="chip" data-cat="used">♻️ مستعمل مضمون</button>
         <button class="chip" data-cat="favs">♥ المفضلة</button>
       </div>
       <select class="sort" id="sort" aria-label="ترتيب المنتجات">
@@ -851,6 +901,39 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
     </div>
     <div class="grid" id="grid"></div>
     <p class="note">الأسعار المعروضة للتجربة في النموذج، وتتحدّث بأسعار المحل الحقيقية عند التنفيذ.</p>
+  </section>
+
+
+  <section id="compare">
+    <div class="sec-head"><div><div class="eyebrow">قارن قبل ما تشتري</div><h2>⚖️ حط جهازين أو تلاتة جنب بعض</h2>
+    <p>اختار الأجهزة وهنقارن لك السعر والخصم والتقييم والقسط والمخزون — والأفضل في كل نقطة متعلّم بالأخضر</p></div></div>
+    <div class="cmp-selects">
+      <div class="field" style="margin:0"><label for="cmp1">الجهاز الأول</label><select id="cmp1"></select></div>
+      <div class="field" style="margin:0"><label for="cmp2">الجهاز الثاني</label><select id="cmp2"></select></div>
+      <div class="field" style="margin:0"><label for="cmp3">جهاز ثالث (اختياري)</label><select id="cmp3"></select></div>
+    </div>
+    <div class="cmp-grid" id="cmpGrid"></div>
+    <p class="note">المقارنة من أسعار ومواصفات النموذج الحالية. اسأل المحل عن النسخة والضمان قبل الحسم — التفاصيل في بند «ليه الأسعار بتختلف؟» تحت.</p>
+  </section>
+
+  <section id="bundle">
+    <div class="panel">
+      <h2>🎁 باقة الجهاز الكامل</h2>
+      <p class="sub">اختار جهازك وضيف اللي محتاجه معاه: جراب واسكرينة وشاحن وسماعات ونقل بيانات. لو ضفت حاجتين أو أكتر، خصم 15% على الإضافات — والسعر الإجمالي يظهر لك قبل ما تطلب.</p>
+      <div class="field"><label for="bundleDevice">الجهاز</label><select id="bundleDevice"></select></div>
+      <div class="field"><label>الإضافات (دوس على اللي عايزه)</label>
+        <div class="addons" id="bundleAddons"></div></div>
+      <div class="bundle-total">
+        <p>إجمالي الباقة</p>
+        <div class="big" id="bundleTotal"></div>
+        <p id="bundleDetail"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-wa" id="bundleWa" style="flex:1">اطلب الباقة على واتساب 💬</button>
+        <button class="btn btn-navy" id="bundleCart" style="flex:1">🛒 ضيف الجهاز للسلة</button>
+      </div>
+      <p class="note">أسعار الإضافات توضيحية في النموذج وتتأكد من المحل قبل الطلب.</p>
+    </div>
   </section>
 
   <section id="tradein">
@@ -910,7 +993,7 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
     <div class="split">
       <div class="panel" id="installment">
         <h2>💳 احسب قسطك بنفسك</h2>
-        <p class="sub">حرّك سعر الجهاز واختار مدة التقسيط، وهيظهر لك القسط الشهري التقريبي على طول — من غير ما تسأل حد.</p>
+        <p class="sub">حرّك سعر الجهاز واختار مدة التقسيط، وهيظهر لك القسط الشهري التقريبي وإجمالي اللي هتدفعه مقارنة بالكاش. التقسيط الفعلي بيتم عن طريق جهة تمويل مرخصة وبشروطها، والحاسبة دي للاسترشاد بس.</p>
         <div class="field">
           <label for="calcPrice">سعر الجهاز: <span class="range-val" id="calcPriceVal"></span></label>
           <input type="range" id="calcPrice" min="3000" max="90000" step="500" value="30000">
@@ -962,7 +1045,86 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
             <textarea id="rNotes" placeholder="اكتب موديل الجهاز وأي تفاصيل تساعد الفني…"></textarea></div>
           <button class="btn btn-wa" type="submit" style="width:100%">جهّز رسالة الحجز على واتساب 💬</button>
         </form>
+        <h3 style="font-weight:900;margin-top:22px">قائمة أسعار صيانة استرشادية</h3>
+        <div class="price-list">
+          <div class="row"><span>تغيير شاشة موبايل</span><b>1,200 – 4,500 جنيه</b></div>
+          <div class="row"><span>تغيير بطارية</span><b>600 – 1,800 جنيه</b></div>
+          <div class="row"><span>مدخل شحن</span><b>450 – 950 جنيه</b></div>
+          <div class="row"><span>سوفت وير وتجهيز جهاز</span><b>200 – 400 جنيه</b></div>
+          <div class="row"><span>نقل بيانات من جهازك القديم</span><b>250 جنيه</b></div>
+          <div class="row"><span>فحص جهاز مستعمل قبل الشراء</span><b>150 جنيه</b></div>
+          <div class="row"><span>ترقية لابتوب SSD / RAM</span><b>حسب الموديل</b></div>
+        </div>
+        <p class="note" style="text-align:start">الأسعار استرشادية حسب الموديل وقطعة الغيار، والسعر النهائي بيتأكد لك قبل بدء الإصلاح — مفيش شغل من غير موافقتك.</p>
       </div>
+    </div>
+  </section>
+
+
+  <section id="request">
+    <div class="split">
+      <div class="panel">
+        <h2>🔔 جهازك مش موجود؟ أو مستني سعره ينزل؟</h2>
+        <p class="sub">سجّل طلبك: نحجز لك جهاز موجود قبل ما تيجي، أو نتابع لك سعر جهاز لحد ما يوصل للرقم اللي في دماغك، أو ندوّر لك على موديل مش معروض. الطلب بيتجهز رسالة واتساب للمحل.</p>
+        <form id="requestForm">
+          <div class="two">
+            <div class="field"><label for="qName">اسمك</label><input id="qName" type="text" placeholder="مثال: أحمد محمد" required></div>
+            <div class="field"><label for="qPhone">رقم موبايلك</label><input id="qPhone" type="tel" placeholder="01xxxxxxxxx" required></div>
+          </div>
+          <div class="field"><label for="qType">عايز إيه؟</label>
+            <select id="qType">
+              <option>احجز لي الجهاز قبل ما آجي</option>
+              <option>تابعوا لي السعر وكلّموني لما ينزل</option>
+              <option>دوّروا لي على جهاز مش معروض</option>
+              <option>اسأل خبير قبل ما أشتري</option>
+            </select></div>
+          <div class="two">
+            <div class="field"><label for="qDevice">الجهاز المطلوب</label><input id="qDevice" type="text" placeholder="مثال: iPhone 15 — 256GB" required></div>
+            <div class="field"><label for="qTarget">السعر المستهدف (اختياري)</label><input id="qTarget" type="text" placeholder="مثال: 40,000 جنيه"></div>
+          </div>
+          <button class="btn btn-wa" type="submit" style="width:100%">جهّز طلبك على واتساب 💬</button>
+        </form>
+      </div>
+      <div class="panel" id="business">
+        <h2>🏢 طلبات الشركات والمدارس والمكاتب</h2>
+        <p class="sub">محتاج أجهزة لفريقك أو فصولك؟ اطلب عرض سعر للكميات: تجهيز وتوصيل وصيانة دورية باتفاق واضح، والرد بعرض مكتوب قبل أي التزام.</p>
+        <form id="bizForm">
+          <div class="two">
+            <div class="field"><label for="bOrg">نوع الجهة</label>
+              <select id="bOrg"><option>شركة / مكتب</option><option>مدرسة / مركز تعليمي</option><option>محل / نشاط تجاري</option><option>جهة تانية</option></select></div>
+            <div class="field"><label for="bQty">العدد التقريبي</label>
+              <select id="bQty"><option>من 2 لـ 5 أجهزة</option><option>من 6 لـ 15 جهاز</option><option>من 16 لـ 50 جهاز</option><option>أكتر من 50 جهاز</option></select></div>
+          </div>
+          <div class="field"><label for="bNeed">محتاج إيه بالظبط؟</label>
+            <textarea id="bNeed" placeholder="مثال: 10 لابتوبات للشغل المكتبي + صيانة دورية" required></textarea></div>
+          <div class="two">
+            <div class="field"><label for="bName">اسم المسؤول</label><input id="bName" type="text" required></div>
+            <div class="field"><label for="bPhone">رقم التواصل</label><input id="bPhone" type="tel" placeholder="01xxxxxxxxx" required></div>
+          </div>
+          <button class="btn btn-wa" type="submit" style="width:100%">اطلب عرض سعر على واتساب 💬</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="loyalty">
+    <div class="panel">
+      <h2>⭐ نقاط الولاء والإحالة</h2>
+      <p class="sub">كل 10 جنيه تشتري بيها من المحل = نقطة، وكل 100 نقطة = خصم 50 جنيه على إكسسوار أو صيانة. ورشّح صاحبك: لما يشتري، انت وهو تاخدوا خصم إحالة حسب عرض المحل وقتها.</p>
+      <div class="field">
+        <label for="loyAmount">قيمة مشترياتك: <span class="range-val" id="loyAmountVal"></span></label>
+        <input type="range" id="loyAmount" min="500" max="100000" step="500" value="15000">
+      </div>
+      <div class="bundle-total">
+        <p>نقاطك التقديرية</p>
+        <div class="big" id="loyPoints"></div>
+        <p id="loyDetail"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-wa" id="referBtn" style="flex:1">ابعت ترشيح لصاحبك 💬</button>
+        <a class="btn btn-navy" href="#products" style="flex:1">شوف تشكيلة المحل 🏷️</a>
+      </div>
+      <p class="note">النقاط والخصومات دي نموذج توضيحي لبرنامج المحل، وشروطه النهائية بيعلنها المحل نفسه.</p>
     </div>
   </section>
 
@@ -974,6 +1136,10 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
       <div class="item"><div class="ic">🔄</div><h3>استبدال فوري</h3><p>هات جهازك القديم وخد خصم من تمن الجديد بعد تقييمه وانت واقف.</p></div>
       <div class="item"><div class="ic">🚚</div><h3>توصيل سريع</h3><p>اطلب من الصفحة ويوصلك الجهاز لباب البيت، والدفع عند الاستلام.</p></div>
       <div class="item"><div class="ic">🧑‍🔧</div><h3>فنيين متخصصين</h3><p>صيانة موبايلات ولابتوبات بقطع غيار أصلية وأسعار معلنة قبل الشغل.</p></div>
+      <div class="item"><div class="ic">📲</div><h3>نقل بيانات وتجهيز</h3><p>ننقل صورك وجهات اتصالك وتطبيقاتك لجهازك الجديد ونجهّزه لك وانت واقف.</p></div>
+      <div class="item"><div class="ic">♻️</div><h3>مستعمل مفحوص ومضمون</h3><p>أجهزة مستعملة ومجددة بحالة معلنة بصراحة، فحص موثق، وضمان محل مكتوب.</p></div>
+      <div class="item"><div class="ic">🔍</div><h3>فحص قبل الشراء</h3><p>هتشتري مستعمل من برّه؟ هاته نفحصه لك: بطارية وشاشة وحسابات مقفولة ولا لأ.</p></div>
+      <div class="item"><div class="ic">🎓</div><h3>ركن الشغل والدراسة والجيمنج</h3><p>ترشيحات جاهزة للطلبة والمصممين والجيمرز حسب استخدامك وميزانيتك.</p></div>
     </div>
   </section>
 
@@ -1123,7 +1289,7 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
         <div class="plan hot">
           <span class="hot-lbl">الأكثر طلبًا ⭐</span>
           <h3>الاحترافية</h3>
-          <div class="pr">499 <small>جنيه / شهر</small></div>
+          <div class="pr">599 <small>جنيه / شهر</small></div>
           <ul>
             <li>كل مميزات الأساسية</li>
             <li>عرض يوم تلقائي بعدّاد تنازلي</li>
@@ -1132,21 +1298,39 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
             <li>قائمة جانبية وبند معلومات وقصص يجذب الزباين</li>
             <li>تحديثات غير محدودة</li>
           </ul>
-          <button class="btn btn-amber" data-plan="الاحترافية (499 جنيه/شهر)">ابدأ الأسبوع المجاني</button>
+          <button class="btn btn-amber" data-plan="الاحترافية (599 جنيه/شهر)">ابدأ الأسبوع المجاني</button>
         </div>
         <div class="plan">
           <h3>المتكاملة</h3>
-          <div class="pr">749 <small>جنيه / شهر</small></div>
+          <div class="pr">999 <small>جنيه / شهر</small></div>
           <ul>
             <li>كل مميزات الاحترافية</li>
             <li>حجز صيانة بمواعيد</li>
+            <li>لوحة متابعة طلبات واستفسارات</li>
+            <li>مقارنة أجهزة وباقات إكسسوارات</li>
+            <li>طلبات شركات ومدارس</li>
             <li>آراء زباين ومعرض صور للمحل</li>
             <li>دعم أولوية وتقرير شهري بالطلبات</li>
           </ul>
-          <button class="btn btn-navy" data-plan="المتكاملة (749 جنيه/شهر)">ابدأ الأسبوع المجاني</button>
+          <button class="btn btn-navy" data-plan="المتكاملة (999 جنيه/شهر)">ابدأ الأسبوع المجاني</button>
         </div>
       </div>
-      <p class="pay-note">كل الباقات تبدأ بأسبوع تجربة مجاني — شوف النتيجة الأول وبعدين قرّر · إلغاء في أي وقت · الدفع فودافون كاش أو إنستاباي</p>
+      <h3 style="font-weight:900;margin-top:30px;position:relative;z-index:1">📊 لوحة التاجر — شوف طلباتك بالأرقام</h3>
+      <p class="lead" style="margin-bottom:0">كل طلب واتساب وحجز صيانة وتقييم استبدال بيتحسب لك، فتعرف الصفحة جابت لك كام عميل فعلًا قبل ما تدفع اشتراك. الأرقام اللي تحت توضيحية من النموذج.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="n">128</div><small>طلب واتساب الشهر ده</small><div class="bar"><i style="width:82%"></i></div></div>
+        <div class="kpi"><div class="n">34</div><small>حجز صيانة</small><div class="bar"><i style="width:55%"></i></div></div>
+        <div class="kpi"><div class="n">21</div><small>تقييم استبدال</small><div class="bar"><i style="width:40%"></i></div></div>
+        <div class="kpi"><div class="n">9</div><small>منتجات معروضة</small><div class="bar"><i style="width:30%"></i></div></div>
+      </div>
+      <div class="addon-svc">
+        <button data-addon="تصوير منتجات المحل">📸 تصوير منتجاتك</button>
+        <button data-addon="إدخال المنتجات والأسعار">⌨️ إدخال منتجات وأسعار</button>
+        <button data-addon="إدارة واتساب واستفسارات العملاء">💬 إدارة واتساب</button>
+        <button data-addon="تصميم عروض أسبوعية">🎨 عروض أسبوعية</button>
+        <button data-addon="تحسين ظهور المتجر في جوجل">🔍 ظهور في جوجل</button>
+      </div>
+      <p class="pay-note">أسعار الباقات تجريبية للاختبار وتتثبت باتفاق مكتوب. كل الباقات تبدأ بأسبوع تجربة مجاني — شوف النتيجة الأول وبعدين قرّر · إلغاء في أي وقت · الدفع فودافون كاش أو إنستاباي</p>
     </div>
   </section>
 
@@ -1202,6 +1386,9 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
     </div>
     <div class="menu-group">
       <h4>خدمات المحل</h4>
+      <a class="menu-link" href="#compare"><span class="ic">⚖️</span>قارن قبل ما تشتري<span class="arr">‹</span></a>
+      <a class="menu-link" href="#bundle"><span class="ic">🎁</span>باقة الجهاز الكامل<span class="arr">‹</span></a>
+      <a class="menu-link" href="#request"><span class="ic">🔔</span>اطلب جهاز / تابع السعر<span class="arr">‹</span></a>
       <a class="menu-link" href="#tradein"><span class="ic">🔄</span>جهازك القديم يسوى كام؟<span class="arr">‹</span></a>
       <a class="menu-link" href="#installment"><span class="ic">💳</span>حاسبة التقسيط<span class="arr">‹</span></a>
       <a class="menu-link" href="#repair"><span class="ic">🔧</span>حجز صيانة<span class="arr">‹</span></a>
@@ -1218,6 +1405,8 @@ html[data-theme="dark"] footer a{color:#7fdcf5!important}
     <div class="menu-group">
       <h4>المحل</h4>
       <a class="menu-link" href="#visit"><span class="ic">📍</span>زورنا — العنوان والمواعيد<span class="arr">‹</span></a>
+      <a class="menu-link" href="#business"><span class="ic">🏢</span>طلبات شركات ومدارس<span class="arr">‹</span></a>
+      <a class="menu-link" href="#loyalty"><span class="ic">⭐</span>نقاط الولاء والإحالة<span class="arr">‹</span></a>
       <a class="menu-link" href="#owner"><span class="ic">🏪</span>عندك محل؟ شوف الباقات<span class="arr">‹</span></a>
     </div>
   </div>
@@ -1273,7 +1462,7 @@ function stars(r){
   var items = ["🔥 خصومات لحد 32% على أجهزة مختارة","💳 تقسيط بدون مقدّم على أجهزة مختارة",
     "🔄 استبدل جهازك القديم وخد خصم فوري","🔧 صيانة فورية في 30 دقيقة",
     "🚚 توصيل داخل المدينة والدفع عند الاستلام","🛡️ ضمان معتمد وفاتورة رسمية",
-    "💡 بند جديد: معلومات نادرة وقصص طريفة عن الموبايلات"];
+    "💡 بند جديد: معلومات نادرة وقصص طريفة عن الموبايلات","⚖️ قارن جهازين أو تلاتة قبل ما تشتري","🎁 باقة الجهاز الكامل بخصم على الإضافات","🏢 عروض سعر للشركات والمدارس"];
   var half = items.map(function(t){return "<span>"+t+"</span>"}).join("");
   document.getElementById("tickerTrack").innerHTML = half + half;
 })();
@@ -1317,7 +1506,7 @@ var dealSold = Math.min(dealTotal-2, 6 + (daySeed*7) % (dealTotal-6));
 var grid = document.getElementById("grid");
 function render(){
   var list = PRODUCTS.filter(function(p){
-    var catOk = state.cat==="all" || (state.cat==="favs" ? state.favs[p.id] : p.cat===state.cat);
+    var catOk = state.cat==="all" || (state.cat==="favs" ? state.favs[p.id] : state.cat==="used" ? /مستعمل|مجددة/.test(p.name+" "+p.tag) : p.cat===state.cat);
     return catOk && (p.name.toLowerCase().indexOf(state.q.toLowerCase())>-1 || p.specs.indexOf(state.q)>-1);
   });
   if(state.sort==="low") list.sort(function(a,b){return a.price-b.price});
@@ -1591,6 +1780,12 @@ function showDetails(id){
       '<img class="pimg" src="'+p.img+'" alt="'+p.name+'">'
     + '<h3>'+p.name+'</h3>' + stars(p.rating)
     + '<p class="specs">'+p.specs+'</p><p class="specs">'+p.desc+'</p>'
+    + (/مستعمل|مجددة/.test(p.name+" "+p.tag)
+        ? '<div style="font-weight:900;margin-top:10px">♻️ فحص المستعمل عندنا يشمل:</div>'
+          + '<ul class="check-list"><li>صحة البطارية وحالة الشاشة والجسم</li>'
+          + '<li>رقم IMEI ومطابقته وحسابات المالك السابق مقفولة</li>'
+          + '<li>الكاميرات والبصمة والشحن والشبكة</li>'
+          + '<li>ضمان محل مكتوب على الفاتورة</li></ul>' : '')
     + '<div class="stock-lbl2'+(p.stock<=5?' low':'')+'">'
     + (p.stock<=5 ? "⚠️ آخر "+p.stock+" قطع في المحل" : "✓ متوفر في المحل")+'</div>'
     + '<div style="font-weight:800;margin-top:14px">اختار اللون</div>'
@@ -1701,8 +1896,10 @@ function calc(){
   document.getElementById("calcPriceVal").textContent = fmt(c.price)+" جنيه";
   document.getElementById("calcDownVal").textContent = c.downPct+"% ("+fmt(c.down)+" جنيه)";
   document.getElementById("calcOut").textContent = fmt(c.monthly)+" جنيه / شهر";
+  var totalPaid = c.down + c.monthly*months;
   document.getElementById("calcDetail").textContent =
-    "مقدّم "+fmt(c.down)+" جنيه + "+months+" قسط × "+fmt(c.monthly)+" جنيه — الرقم تقريبي وبيتأكد في المحل حسب نظام التقسيط.";
+    "مقدّم "+fmt(c.down)+" جنيه + "+months+" قسط × "+fmt(c.monthly)+" جنيه = إجمالي "+fmt(totalPaid)
+    +" جنيه، يعني فرق "+fmt(Math.max(0,totalPaid-c.price))+" جنيه عن سعر الكاش. الرقم تقريبي، والشروط النهائية عند جهة التمويل المرخصة.";
 }
 calcPrice.addEventListener("input", calc);
 calcDown.addEventListener("input", calc);
@@ -1969,6 +2166,166 @@ renderQuiz();
   }
   sync();
 })();
+
+
+/* ---- compare devices ---- */
+(function(){
+  var sels = ["cmp1","cmp2","cmp3"].map(function(id){ return document.getElementById(id); });
+  var opts = PRODUCTS.map(function(p){ return '<option value="'+p.id+'">'+p.name+'</option>'; }).join("");
+  sels[0].innerHTML = opts; sels[1].innerHTML = opts;
+  sels[2].innerHTML = '<option value="">— من غير جهاز ثالث —</option>' + opts;
+  sels[0].value = "2"; sels[1].value = "3"; sels[2].value = "";
+  function renderCompare(){
+    var chosen = sels.map(function(s){ return s.value ? byId(+s.value) : null; })
+                     .filter(function(p){ return p; });
+    var minPrice = Math.min.apply(null, chosen.map(function(p){return p.price;}));
+    var maxRating = Math.max.apply(null, chosen.map(function(p){return p.rating;}));
+    var maxOff = Math.max.apply(null, chosen.map(function(p){return offPct(p);}));
+    document.getElementById("cmpGrid").innerHTML = chosen.map(function(p){
+      var wins = "";
+      if(p.price===minPrice && chosen.length>1) wins += '<span class="win">الأرخص ✓</span>';
+      if(p.rating===maxRating && chosen.length>1) wins += '<span class="win">الأعلى تقييمًا ✓</span>';
+      if(offPct(p)===maxOff && chosen.length>1) wins += '<span class="win">أكبر خصم ✓</span>';
+      return '<article class="cmp-card"><img src="'+p.img+'" alt="'+p.name+'"><div class="in">'
+        + '<h3>'+p.name+'</h3>' + stars(p.rating) + '<div>'+wins+'</div>'
+        + '<div class="cmp-row"><span>السعر</span><b class="'+(p.price===minPrice?"best":"")+'">'+fmt(p.price)+' جنيه</b></div>'
+        + '<div class="cmp-row"><span>قبل الخصم</span><b>'+fmt(p.old)+' جنيه</b></div>'
+        + '<div class="cmp-row"><span>الخصم</span><b class="'+(offPct(p)===maxOff?"best":"")+'">'+offPct(p)+'%</b></div>'
+        + '<div class="cmp-row"><span>قسط تقريبي / شهر</span><b>'+fmt(monthlyOf(p))+' جنيه</b></div>'
+        + '<div class="cmp-row"><span>المخزون</span><b>'+(p.stock<=5 ? "آخر "+p.stock+" قطع" : "متوفر")+'</b></div>'
+        + '<div class="cmp-row"><span>قوي في</span><b>'+p.use.map(function(u){return USE_LBL[u];}).join(" · ")+'</b></div>'
+        + '<p class="specs" style="color:var(--muted);font-weight:600;line-height:1.8;margin:10px 0">'+p.specs+'</p>'
+        + '<button class="btn btn-wa" style="width:100%" data-wa="'+p.id+'">اطلبه على واتساب 💬</button>'
+        + '</div></article>';
+    }).join("");
+  }
+  sels.forEach(function(s){ s.addEventListener("change", renderCompare); });
+  renderCompare();
+})();
+
+/* ---- complete bundle ---- */
+var BUNDLE_ADDONS = [
+  {name:"جراب حماية", price:299},
+  {name:"اسكرينة حماية + تركيب", price:199},
+  {name:"شاحن سريع أصلي", price:649},
+  {name:"سماعات بلوتوث", price:1499},
+  {name:"نقل بيانات وتجهيز الجهاز", price:250}
+];
+var bundlePicked = {};
+(function(){
+  var devSel = document.getElementById("bundleDevice");
+  devSel.innerHTML = PRODUCTS.filter(function(p){ return p.cat!=="accessories"; })
+    .map(function(p){ return '<option value="'+p.id+'">'+p.name+' — '+fmt(p.price)+' جنيه</option>'; }).join("");
+  devSel.value = "2";
+  var box = document.getElementById("bundleAddons");
+  box.innerHTML = BUNDLE_ADDONS.map(function(a,i){
+    return '<button type="button" class="addon" data-addon-i="'+i+'" aria-pressed="false">'
+      + a.name + '<small>'+fmt(a.price)+' جنيه</small></button>';
+  }).join("");
+  function bundleCalc(){
+    var dev = byId(+devSel.value);
+    var picked = BUNDLE_ADDONS.filter(function(a,i){ return bundlePicked[i]; });
+    var addonsSum = picked.reduce(function(s,a){ return s+a.price; },0);
+    var discount = picked.length>=2 ? Math.round(addonsSum*.15) : 0;
+    return {dev:dev, picked:picked, addonsSum:addonsSum, discount:discount,
+            total:dev.price+addonsSum-discount};
+  }
+  function renderBundle(){
+    var b = bundleCalc();
+    document.getElementById("bundleTotal").textContent = fmt(b.total)+" جنيه";
+    document.getElementById("bundleDetail").textContent =
+      b.dev.name+" ("+fmt(b.dev.price)+" جنيه)"
+      + (b.picked.length ? " + إضافات "+fmt(b.addonsSum)+" جنيه" : " — لسه ما اخترتش إضافات")
+      + (b.discount ? " − خصم باقة "+fmt(b.discount)+" جنيه 🎉" : (b.picked.length===1 ? " — ضيف حاجة كمان وخد خصم 15% على الإضافات" : ""))
+      + " · أو بالتقسيط التقريبي "+fmt(Math.ceil(b.total/12/10)*10)+" جنيه / شهر";
+  }
+  box.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-addon-i]"); if(!btn) return;
+    var i = btn.getAttribute("data-addon-i");
+    bundlePicked[i] = !bundlePicked[i];
+    btn.classList.toggle("active", !!bundlePicked[i]);
+    btn.setAttribute("aria-pressed", bundlePicked[i] ? "true" : "false");
+    renderBundle();
+  });
+  devSel.addEventListener("change", renderBundle);
+  document.getElementById("bundleCart").addEventListener("click", function(){
+    addToCart(+devSel.value); openCart();
+  });
+  document.getElementById("bundleWa").addEventListener("click", function(){
+    var b = bundleCalc();
+    var msg = "السلام عليكم، عايز باقة الجهاز الكامل من سنتر تك:\n\n"
+      + "📱 " + b.dev.name + " — " + fmt(b.dev.price) + " جنيه\n"
+      + (b.picked.length
+          ? "الإضافات:\n" + b.picked.map(function(a){ return "• "+a.name+" — "+fmt(a.price)+" جنيه"; }).join("\n") + "\n"
+          : "")
+      + (b.discount ? "خصم الباقة: −" + fmt(b.discount) + " جنيه\n" : "")
+      + "الإجمالي: " + fmt(b.total) + " جنيه\n\nالاسم:\nالعنوان:\nطريقة الدفع: عند الاستلام / تقسيط";
+    showMessage("باقتك جاهزة 🎁", msg,
+      "في النسخة الحقيقية الرسالة بتتبعت لواتساب المحل مباشرة بالإجمالي، فيأكد لك التوفر والسعر النهائي.");
+  });
+  renderBundle();
+})();
+
+/* ---- request / price watch / ask expert ---- */
+document.getElementById("requestForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var target = document.getElementById("qTarget").value.trim();
+  var msg = "السلام عليكم، عندي طلب من صفحة سنتر تك:\n\n"
+    + "نوع الطلب: " + document.getElementById("qType").value + "\n"
+    + "الجهاز: " + document.getElementById("qDevice").value.trim() + "\n"
+    + (target ? "السعر المستهدف: " + target + "\n" : "")
+    + "الاسم: " + document.getElementById("qName").value.trim() + "\n"
+    + "رقم الموبايل: " + document.getElementById("qPhone").value.trim();
+  showMessage("طلبك جاهز 🔔", msg,
+    "في النسخة الحقيقية الرسالة بتتبعت لواتساب المحل مباشرة، فيرد عليك بالتأكيد أو لما السعر يوصل لهدفك.");
+});
+
+/* ---- B2B quote ---- */
+document.getElementById("bizForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg = "السلام عليكم، عايزين عرض سعر من سنتر تك:\n\n"
+    + "نوع الجهة: " + document.getElementById("bOrg").value + "\n"
+    + "العدد التقريبي: " + document.getElementById("bQty").value + "\n"
+    + "الاحتياج: " + document.getElementById("bNeed").value.trim() + "\n"
+    + "اسم المسؤول: " + document.getElementById("bName").value.trim() + "\n"
+    + "رقم التواصل: " + document.getElementById("bPhone").value.trim();
+  showMessage("طلب عرض السعر جاهز 🏢", msg,
+    "في النسخة الحقيقية الرسالة بتتبعت لواتساب المحل مباشرة، والرد بيكون بعرض سعر مكتوب قبل أي التزام.");
+});
+
+/* ---- loyalty + referral ---- */
+(function(){
+  var slider = document.getElementById("loyAmount");
+  function renderLoyalty(){
+    var amount = +slider.value;
+    var points = Math.floor(amount/10);
+    var discount = Math.floor(points/100)*50;
+    document.getElementById("loyAmountVal").textContent = fmt(amount)+" جنيه";
+    document.getElementById("loyPoints").textContent = fmt(points)+" نقطة";
+    document.getElementById("loyDetail").textContent = discount
+      ? "يعني خصم "+fmt(discount)+" جنيه على إكسسوار أو صيانة، وفاضل لك "+(100-points%100)+" نقطة على الخصم اللي بعده."
+      : "فاضل لك "+(100-points)+" نقطة على أول خصم 50 جنيه.";
+  }
+  slider.addEventListener("input", renderLoyalty);
+  renderLoyalty();
+  document.getElementById("referBtn").addEventListener("click", function(){
+    showMessage("رشّح صاحبك ⭐",
+      "أهلًا! أنا بتعامل مع سنتر تك للموبايلات واللابتوبات والصيانة، وعندهم عروض واستبدال وتقسيط. "
+      + "لو اشتريت من عندهم وقولت إنك جاي من طرفي، إحنا الاتنين ناخد خصم إحالة حسب عرض المحل وقتها. "
+      + "شوف تشكيلتهم وعرض النهارده من صفحتهم.",
+      "انسخ الرسالة وابعتها لصاحبك على واتساب. في النسخة الحقيقية بيكون فيها رابط الصفحة وكود إحالة خاص بيك.");
+  });
+})();
+
+/* ---- merchant add-on services ---- */
+document.querySelectorAll("[data-addon]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    showMessage("خدمة إضافية للمحلات 🏪",
+      "السلام عليكم، عندي محل موبايلات ولابتوبات وعايز خدمة: "
+      + btn.getAttribute("data-addon") + ".\nاسم المحل:\nالعنوان:\nرقم الواتساب:",
+      "في النسخة الحقيقية الرسالة دي بتوصلك انت على واتسابك من صاحب المحل، وتتفقوا على السعر والتنفيذ.");
+  });
+});
 
 render(); renderFinder(); renderTrade(); calc(); updateCount();
 </script>
